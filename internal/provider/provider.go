@@ -123,6 +123,12 @@ func (p *hashicupsProvider) Configure(ctx context.Context, req provider.Configur
 	username := os.Getenv("HASHICUPS_USERNAME")
 	password := os.Getenv("HASHICUPS_PASSWORD")
 
+	// The write-only experiments use a fake API and no HashiCups client.
+	if host == "" && config.Host.IsNull() && username == "" && config.Username.IsNull() {
+		tflog.Info(ctx, "No HashiCups host or username configured, skipping the HashiCups client")
+		return
+	}
+
 	if !config.Host.IsNull() {
 		host = config.Host.ValueString()
 	}
@@ -209,5 +215,7 @@ func (p *hashicupsProvider) Resources(_ context.Context) []func() resource.Resou
 	return []func() resource.Resource{
 		NewOrderResource,
 		NewOrderLegacyResource,
+		NewWoPutResource,
+		NewWoPatchResource,
 	}
 }

@@ -24,3 +24,11 @@ top-level `run.sh` writes them). All of them print `PASS` or `FAIL` per check.
   destroy that happens when the root-level move is omitted and the upgrade that
   works without the module's own move block. Uses `terraform_data`, so it needs
   no provider.
+- `write-only/`: where the write-only version attribute sits. A `PUT`
+  resource (`hashicups_wo_put`) has one root `wo_version` for a root secret, a
+  nested secret and a secret in each list element. A `PATCH` resource
+  (`hashicups_wo_patch`) has `<attr>_wo_version` next to each secret holder,
+  including `databricks.authentication_wo_version` one level down. A fake API
+  in `internal/provider/wo_fakeapi.go` logs every request body, so the checks
+  assert which secrets each create and update sends. Needs `jq` and Terraform
+  1.11 or later.

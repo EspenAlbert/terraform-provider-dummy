@@ -18,7 +18,7 @@ printf 'provider_installation {\n  dev_overrides {\n    "hashicorp.com/edu/hashi
 printf 'provider_installation {\n  dev_overrides {\n    "hashicorp.com/edu/hashicups" = "%s/bin-2x"\n  }\n  direct {}\n}\n' "$repo" >"$DEV_2X_TFRC"
 
 status=0
-for experiment in schema-validation backport-gate moved-matrix staged-opt-in; do
+for experiment in schema-validation backport-gate moved-matrix staged-opt-in write-only; do
   echo
   echo "===== $experiment ====="
   bash "$root/$experiment/run.sh" || status=1
